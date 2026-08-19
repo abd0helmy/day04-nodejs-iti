@@ -1,0 +1,49 @@
+### Create new task 
+POST http://localhost:3000/api/v1/tasks
+Content-Type: application/json
+
+{
+  "title": "Build REST API",
+  "description": "Implement express-validator and Mongoose models",
+  "status": "in-progress",
+  "priority": 8,
+  "dueDate": "2026-12-31T23:59:59.000Z",
+  "assignedTo": "6a857b37051c8142dce20e37",
+  "collaborators": [
+    "6a857b4e051c8142dce20e38",
+    "6a857b5f051c8142dce20e39"
+  ]
+}
+
+### Create new task (Validation Error Example)
+POST http://localhost:3000/api/v1/tasks
+Content-Type: application/json
+
+{
+  "title": "A",
+  "priority": 15,
+  "dueDate": "2020-01-01"
+}
+
+### Get all tasks
+GET http://localhost:3000/api/v1/tasks
+
+### Get a task by ID
+GET http://localhost:3000/api/v1/tasks/6a857bb8051c8142dce20e3a
+
+### Update a task by ID
+PUT http://localhost:3000/api/v1/tasks/6a857bb8051c8142dce20e3a
+Content-Type: application/json
+
+{
+  "title": "Updated REST API Task",
+  "status": "completed",
+  "priority": 10,
+  "assignedTo": "6a857b4e051c8142dce20e38",
+  "collaborators": [
+    "6a857b5f051c8142dce20e39"
+  ]
+}
+
+### Delete a task by ID
+DELETE http://localhost:3000/api/v1/tasks/6a857bb8051c8142dce20e3a
